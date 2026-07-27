@@ -17,10 +17,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://spottedhq.com"
+const title = "SpottedHQ — Local SEO & AI Visibility"
+const description = "Track your Google Maps rank, AI visibility, and citation health in one place. The weekly local SEO report built for business owners."
+
 export const metadata: Metadata = {
-  title: "SpottedHQ — Local SEO & AI Visibility",
-  description: "Track your Google Maps rank, AI visibility, and citation health in one place. The weekly local SEO report built for business owners.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
   icons: { icon: "/tabLogo.svg", shortcut: "/tabLogo.svg" },
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: "SpottedHQ",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default async function RootLayout({

@@ -26,9 +26,9 @@ export default function ScoreCard({ title, value, subtitle, badge, badgeColor, i
       <div className="flex items-end gap-2">
         <span className={`text-3xl font-bold text-slate-900 dark:text-white ${locked ? 'blur-sm select-none' : ''}`}>{value}</span>
       </div>
-      <div className="flex items-center justify-between">
-        <span className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</span>
-        <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${badgeStyles[badgeColor]}`}>{badge}</span>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{subtitle}</span>
+        <span className={`text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap shrink-0 text-center ${badgeStyles[badgeColor]}`}>{badge}</span>
       </div>
     </div>
   )
